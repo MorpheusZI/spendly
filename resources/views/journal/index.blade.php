@@ -1,65 +1,71 @@
+
 @extends('layouts.app')
-@section('title', 'Jurnal Keuangan — Spendly')
+
+@section('title', 'Jurnal Keuangan')
 
 @section('content')
-<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-    <div>
-        <h1 class="text-2xl font-bold text-zinc-900 tracking-tight">Jurnal Keuangan</h1>
-        <p class="text-sm text-zinc-500 mt-1">Catatan evaluasi dan perencanaan keuangan pribadimu</p>
-    </div>
-    <a href="{{ route('journal.create') }}"
-       class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition shadow-sm">
-        + Tulis Jurnal Baru
-    </a>
-</div>
+<div class="container-fluid px-4 px-lg-5 py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Jurnal Keuangan</h1>
+            <p class="text-muted mb-0">
+                Catat refleksi, rencana, dan kebiasaan keuanganmu.
+            </p>
+        </div>
 
-@if ($entries->isEmpty())
-    <div class="bg-white rounded-2xl border border-zinc-200 p-12 text-center">
-        <p class="text-zinc-800 font-semibold">Belum ada catatan jurnal</p>
-        <p class="text-sm text-zinc-400 mt-1 mb-5">Mulai tulis catatan evaluasi keuangan atau target tabunganmu.</p>
-        <a href="{{ route('journal.create') }}" class="inline-flex px-4 py-2 rounded-xl bg-zinc-100 text-zinc-800 text-sm font-semibold hover:bg-zinc-200 transition">
-            Buat Jurnal Pertama
+        <a href="{{ route('journal.create') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Catatan baru
         </a>
     </div>
-@else
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        @foreach ($entries as $entry)
-            <div class="bg-white rounded-2xl border border-zinc-200 p-6 hover:border-zinc-400 transition flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between text-xs text-zinc-400 mb-2">
-                        <span>{{ $entry->created_at->format('d M Y, H:i') }}</span>
-                    </div>
-                    <h2 class="text-lg font-bold text-zinc-900 line-clamp-1">
-                        <a href="{{ route('journal.show', $entry->id) }}" class="hover:underline">
-                            {{ $entry->title }}
-                        </a>
-                    </h2>
-                    <p class="text-sm text-zinc-500 mt-2 line-clamp-3 leading-relaxed">
-                        {{ Str::limit(strip_tags($entry->content), 150) }}
-                    </p>
-                </div>
 
-                <div class="mt-5 pt-4 border-t border-zinc-100 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-3 text-xs font-semibold">
-                        <a href="{{ route('journal.show', $entry->id) }}" class="text-zinc-900 hover:underline">Baca</a>
-                        <a href="{{ route('journal.edit', $entry->id) }}" class="text-zinc-500 hover:text-zinc-900">Edit</a>
-                        @if (Route::has('journal.export-pdf'))
-                            <a href="{{ route('journal.export-pdf', $entry->id) }}" class="text-emerald-600 hover:underline">Ekspor PDF</a>
-                        @endif
-                    </div>
-
-                    <form method="POST" action="{{ route('journal.destroy', $entry->id) }}" onsubmit="return confirm('Hapus catatan jurnal ini?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="text-xs font-medium text-zinc-400 hover:text-rose-600">Hapus</button>
-                    </form>
-                </div>
+    @if ($entries->isEmpty())
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-journal-text fs-1 text-muted mb-3"></i>
+                <h5>Belum ada catatan jurnal</h5>
+                <p class="text-muted">
+                    Mulai mencatat perjalanan keuanganmu.
+                </p>
+                <a href="{{ route('journal.create') }}" class="btn btn-primary">
+                    Buat catatan pertama
+                </a>
             </div>
-        @endforeach
-    </div>
+        </div>
+    @else
+        <div class="row g-3">
+            @foreach ($entries as $entry)
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <h5 class="fw-bold mb-0">
+                                    {{ $entry->title }}
+                                </h5>
 
-    <div class="mt-6">
-        {{ $entries->links() }}
-    </div>
-@endif
+                                <span class="text-muted small text-nowrap">
+                                    {{ $entry->created_at->format('d M Y') }}
+                                </span>
+                            </div>
+
+                            <div class="text-muted journal-preview">
+                                {!! $entry->content !!}
+                            </div>
+
+                            <a href="{{ route('journal.show', $entry->id) }}"
+                               class="btn btn-outline-primary btn-sm mt-3">
+                                Baca catatan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="mt-4">
+            {{ $entries->links() }}
+        </div>
+    @endif
+</div>
 @endsection
+

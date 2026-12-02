@@ -1,57 +1,163 @@
 @extends('layouts.app')
-@section('title', 'Daftar — Spendly')
+
+@section('title', 'Daftar')
 
 @section('content')
-<div class="min-h-[78vh] flex items-center justify-center">
-    <div class="w-full max-w-md bg-white rounded-2xl border border-zinc-200 shadow-sm p-8">
-        <div class="text-center mb-7">
-            <div class="w-12 h-12 rounded-2xl bg-zinc-900 text-white font-bold text-xl flex items-center justify-center mx-auto mb-3">
-                S
-            </div>
-            <h1 class="text-xl font-bold text-zinc-900">Buat Akun Baru</h1>
-            <p class="text-sm text-zinc-500 mt-1">Mulai catat pemasukan dan pengeluaranmu</p>
+<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center py-4">
+    <div class="w-100" style="max-width: 440px;">
+
+        {{-- Brand Header --}}
+        <div class="text-center mb-4">
+            <a href="{{ url('/') }}" class="text-decoration-none text-dark">
+                <span class="fs-3 fw-bold tracking-tight">Spendly<span class="text-primary">.</span></span>
+            </a>
+            <p class="text-muted small mt-1 mb-0">Atur duit, biar nggak boncos.</p>
         </div>
 
-        <form method="POST" action="{{ route('register') }}" class="space-y-4">
-            @csrf
-            <div>
-                <label class="block text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
-                <input type="text" name="name" value="{{ old('name') }}" required
-                       class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 outline-none transition"
-                       placeholder="Mega Amalia">
+        {{-- Auth Card --}}
+        <div class="card border shadow-sm rounded-4">
+            <div class="card-body p-4 p-sm-5">
+
+                <div class="mb-4">
+                    <h1 class="h4 fw-bold text-dark mb-1">Buat akun baru</h1>
+                    <p class="text-muted small mb-0">
+                        Mulai kelola keuanganmu dengan lebih teratur.
+                    </p>
+                </div>
+
+                <x-alert type="success">
+                    {{ session('success') }}
+                </x-alert>
+
+                <x-validation-errors />
+
+                <form action="{{ route('register') }}" method="POST">
+                    @csrf
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label small fw-medium text-dark mb-1">
+                            Nama lengkap
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control py-2 px-3"
+                            id="name"
+                            name="name"
+                            value="{{ old('name') }}"
+                            placeholder="Nama lengkap kamu"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label small fw-medium text-dark mb-1">
+                            Email
+                        </label>
+                        <input
+                            type="email"
+                            class="form-control py-2 px-3"
+                            id="email"
+                            name="email"
+                            value="{{ old('email') }}"
+                            placeholder="nama@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label small fw-medium text-dark mb-1">
+                            Password
+                        </label>
+
+                        <div class="input-group">
+                            <input
+                                type="password"
+                                class="form-control py-2 px-3"
+                                id="password"
+                                name="password"
+                                placeholder="Minimal 8 karakter"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="togglePasswordVisibility('password', this)"
+                                aria-label="Tampilkan password"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password_confirmation" class="form-label small fw-medium text-dark mb-1">
+                            Konfirmasi password
+                        </label>
+
+                        <div class="input-group">
+                            <input
+                                type="password"
+                                class="form-control py-2 px-3"
+                                id="password_confirmation"
+                                name="password_confirmation"
+                                placeholder="Ulangi password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="togglePasswordVisibility('password_confirmation', this)"
+                                aria-label="Tampilkan password"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                        Buat akun
+                    </button>
+                </form>
+
+                <div class="text-center mt-4 pt-2 border-top">
+                    <p class="text-muted small mb-0">
+                        Sudah punya akun?
+                        <a href="{{ route('login') }}" class="text-primary fw-semibold text-decoration-none">
+                            Masuk
+                        </a>
+                    </p>
+                </div>
+
             </div>
+        </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-1.5">Email</label>
-                <input type="email" name="email" value="{{ old('email') }}" required
-                       class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 outline-none transition"
-                       placeholder="nama@email.com">
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-1.5">Password</label>
-                <input type="password" name="password" required
-                       class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 outline-none transition"
-                       placeholder="Minimal 8 karakter">
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-zinc-600 uppercase tracking-wider mb-1.5">Konfirmasi Password</label>
-                <input type="password" name="password_confirmation" required
-                       class="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 outline-none transition"
-                       placeholder="Ulangi password">
-            </div>
-
-            <button type="submit"
-                    class="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm py-2.5 rounded-xl transition shadow-sm">
-                Daftar
-            </button>
-        </form>
-
-        <p class="text-center text-xs text-zinc-500 mt-6">
-            Sudah punya akun?
-            <a href="{{ route('login') }}" class="font-semibold text-zinc-900 hover:underline">Masuk di sini</a>
+        <p class="text-center text-muted mt-4 mb-0" style="font-size: 0.75rem;">
+            &copy; {{ date('Y') }} Spendly. Kelola keuangan dengan lebih baik.
         </p>
+
     </div>
 </div>
+
+<script>
+    function togglePasswordVisibility(inputId, button) {
+        const passwordInput = document.getElementById(inputId);
+        const icon = button.querySelector('i');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.replace('bi-eye', 'bi-eye-slash');
+            button.setAttribute('aria-label', 'Sembunyikan password');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.replace('bi-eye-slash', 'bi-eye');
+            button.setAttribute('aria-label', 'Tampilkan password');
+        }
+    }
+</script>
 @endsection

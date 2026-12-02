@@ -1,40 +1,58 @@
+
 @extends('layouts.app')
-@section('title', $entry->title . ' — Spendly')
+
+@section('title', $entry->title)
 
 @section('content')
-<div class="max-w-3xl mx-auto">
-    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <a href="{{ route('journal.index') }}" class="text-sm font-medium text-zinc-500 hover:text-zinc-900">
-            &larr; Kembali ke Daftar Jurnal
+<div class="container-fluid px-4 px-lg-5 py-4">
+    <div class="mb-4">
+        <a href="{{ route('journal.index') }}" class="text-decoration-none text-muted">
+            <i class="bi bi-arrow-left me-1"></i>
+            Kembali ke jurnal
         </a>
-
-        <div class="flex items-center gap-2">
-            @if (Route::has('journal.export-pdf'))
-                <a href="{{ route('journal.export-pdf', $entry->id) }}"
-                   class="px-3.5 py-2 rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 text-xs font-semibold transition">
-                    Unduh PDF
-                </a>
-            @endif
-            <a href="{{ route('journal.edit', $entry->id) }}"
-               class="px-3.5 py-2 rounded-xl bg-white border border-zinc-200 hover:bg-zinc-50 text-zinc-700 text-xs font-semibold transition">
-                Edit Jurnal
-            </a>
-        </div>
     </div>
 
-    <article class="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-10 shadow-sm">
-        <header class="border-b border-zinc-100 pb-5 mb-6">
-            <p class="text-xs font-medium text-zinc-400 mb-2">
-                Dibuat pada {{ $entry->created_at->format('d F Y, H:i') }}
-            </p>
-            <h1 class="text-2xl sm:text-3xl font-bold text-zinc-900 leading-snug">
-                {{ $entry->title }}
-            </h1>
-        </header>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-lg-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+                <div>
+                    <h1 class="h3 fw-bold mb-2">{{ $entry->title }}</h1>
+                    <div class="text-muted small">
+                        Dibuat {{ $entry->created_at->format('d M Y, H:i') }}
+                        @if ($entry->updated_at->ne($entry->created_at))
+                            · Diperbarui {{ $entry->updated_at->format('d M Y, H:i') }}
+                        @endif
+                    </div>
+                </div>
 
-        <div class="prose prose-zinc max-w-none text-zinc-700 leading-relaxed space-y-4">
-            {!! $entry->content !!}
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('journal.edit', $entry->id) }}"
+                       class="btn btn-outline-primary">
+                        <i class="bi bi-pencil me-1"></i>
+                        Edit
+                    </a>
+
+                    <form action="{{ route('journal.destroy', $entry->id) }}"
+                          method="POST"
+                          onsubmit="return confirm('Yakin ingin menghapus catatan ini?')">
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="bi bi-trash me-1"></i>
+                            Hapus
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <hr>
+
+            <article class="journal-content">
+                {!! $entry->content !!}
+            </article>
         </div>
-    </article>
+    </div>
 </div>
 @endsection
+
