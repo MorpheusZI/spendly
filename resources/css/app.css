@@ -1158,3 +1158,442 @@ h1, h2, h3, h4, h5, h6 {
     padding-left: 1rem;
     color: #777f91;
 }
+
+
+/* =========================================
+   TRANSACTIONS PAGE - MODERN REDESIGN
+========================================= */
+
+.transaction-page {
+    --transaction-radius: 15px;
+}
+
+/* FILTER CARD */
+
+.transaction-filter-card,
+.transaction-list-card {
+    background: #FFFFFF;
+    border: 1px solid #E9EBF2;
+    border-radius: var(--transaction-radius);
+    box-shadow: 0 2px 8px rgba(32, 36, 51, 0.025);
+}
+
+.transaction-filter-card .card-body {
+    padding: 22px;
+}
+
+.transaction-filter-heading {
+    margin-bottom: 20px;
+}
+
+.transaction-filter-heading h6 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--spendly-text);
+}
+
+.transaction-filter-card .form-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #656D7D;
+    margin-bottom: 7px;
+}
+
+.transaction-filter-card .form-control,
+.transaction-filter-card .form-select {
+    min-height: 42px;
+    font-size: 0.85rem;
+    border-color: #E9EBF2;
+    border-radius: 9px;
+    background-color: #FAFBFD;
+}
+
+.transaction-filter-card .form-control:focus,
+.transaction-filter-card .form-select:focus {
+    background-color: #FFFFFF;
+}
+
+.transaction-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 16px;
+    padding-right: 16px;
+    border: 1px solid #E9EBF2;
+    border-radius: 9px;
+    background: #FFFFFF;
+}
+
+/* DATATABLES CONTROLS INSIDE FILTER CARD */
+
+.transaction-table-controls {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #EFF0F4;
+}
+
+.transaction-controls-heading {
+    margin-bottom: 12px;
+    color: #858B9A;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.transaction-datatable-controls {
+    min-width: 0;
+}
+
+.transaction-datatable-controls > .dt-layout-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+    margin: 0 !important;
+}
+
+.transaction-datatable-controls .dt-layout-cell {
+    min-width: 0;
+}
+
+.transaction-datatable-controls .dt-search,
+.transaction-datatable-controls .dt-length {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    margin: 0;
+}
+
+.transaction-datatable-controls .dt-search label,
+.transaction-datatable-controls .dt-length label {
+    color: #656D7D;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.transaction-datatable-controls .dt-search input {
+    width: 100%;
+    min-height: 42px;
+    margin: 0 !important;
+    padding: 8px 12px;
+    border: 1px solid #E9EBF2;
+    border-radius: 9px;
+    background: #FAFBFD;
+    font-size: 0.85rem;
+}
+
+.transaction-datatable-controls .dt-length select {
+    min-height: 42px;
+    min-width: 85px;
+    margin: 0 4px;
+    padding: 6px 30px 6px 10px;
+    border: 1px solid #E9EBF2;
+    border-radius: 9px;
+    background-color: #FAFBFD;
+    font-size: 0.85rem;
+}
+
+.transaction-datatable-controls .dt-search input:focus,
+.transaction-datatable-controls .dt-length select:focus {
+    border-color: var(--spendly-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(83, 109, 254, 0.1);
+}
+
+.transaction-controls-placeholder {
+    color: #858B9A;
+    font-size: 0.82rem;
+    padding: 10px 0;
+}
+
+/* TRANSACTION LIST HEADER */
+
+.transaction-list-card {
+    overflow: hidden;
+}
+
+.transaction-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #EFF0F4;
+}
+
+.transaction-list-heading h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--spendly-text);
+}
+
+.transaction-count {
+    padding: 7px 12px;
+    border-radius: 30px;
+    background: #F5F6FA;
+    color: #777F91;
+    font-size: 0.73rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* TRANSACTION TABLE */
+
+.transaction-table {
+    --bs-table-bg: #FFFFFF;
+    --bs-table-border-color: #F0F1F5;
+}
+
+.transaction-table thead th {
+    padding: 14px 20px;
+    background: #FAFBFD;
+    color: #858B9A;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #EFF0F4;
+    white-space: nowrap;
+}
+
+.transaction-table tbody td {
+    padding: 17px 20px;
+    font-size: 0.84rem;
+    border-bottom: 1px solid #F0F1F5;
+    vertical-align: middle;
+}
+
+.transaction-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.transaction-table tbody tr:hover {
+    background-color: #FAFBFE;
+}
+
+.transaction-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.transaction-date {
+    color: #737B8D;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.transaction-description {
+    color: #292F40;
+    font-size: 0.85rem;
+    font-weight: 600;
+    max-width: 260px;
+    overflow-wrap: anywhere;
+}
+
+.category-pill {
+    padding: 6px 11px;
+    border-radius: 7px;
+    background: #F4F5F8;
+    color: #687083;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.transaction-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.income-type,
+.amount-income {
+    color: #159767;
+}
+
+.expense-type,
+.amount-expense {
+    color: #DD6262;
+}
+
+.amount-income,
+.amount-expense {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ACTION BUTTONS */
+
+.transaction-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #858B9A;
+    transition: all 0.15s ease;
+}
+
+.transaction-actions .btn:hover {
+    background: #F1F2F7;
+    color: var(--spendly-text);
+}
+
+.transaction-actions .btn.text-danger:hover {
+    background: #FCEEEE;
+    color: #DD6262 !important;
+}
+
+/* DATATABLES FOOTER AND PAGINATION */
+
+#transactions-table_wrapper {
+    padding: 16px 20px;
+}
+
+#transactions-table_wrapper .dt-layout-row {
+    align-items: center;
+    gap: 12px;
+}
+
+#transactions-table_wrapper .dt-info {
+    color: #858B9A;
+    font-size: 0.78rem;
+}
+
+#transactions-table_wrapper .page-link {
+    margin: 0 2px;
+    border-radius: 7px;
+    font-size: 0.8rem;
+}
+
+#transactions-table_wrapper .page-item.active .page-link {
+    background: var(--spendly-primary);
+    border-color: var(--spendly-primary);
+}
+
+#transactions-table_wrapper .dt-scroll-body table {
+    min-width: 760px;
+}
+
+/* EXCEL TOOLS */
+
+.excel-tools {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E9EBF2;
+    border-radius: var(--transaction-radius);
+}
+
+.excel-tools-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.excel-tools-summary::-webkit-details-marker {
+    display: none;
+}
+
+.excel-tools-summary h6 {
+    color: var(--spendly-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.excel-tools-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #EEF1FF;
+    color: var(--spendly-primary);
+    font-size: 1.2rem;
+}
+
+.excel-chevron {
+    color: #858B9A;
+    transition: transform 0.2s ease;
+}
+
+.excel-tools[open] .excel-chevron {
+    transform: rotate(180deg);
+}
+
+.excel-tools-content {
+    padding: 20px 22px 22px;
+    border-top: 1px solid #EFF0F4;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767.98px) {
+
+    .transaction-filter-card .card-body {
+        padding: 16px;
+    }
+
+    .transaction-datatable-controls > .dt-layout-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .transaction-datatable-controls .dt-length,
+    .transaction-datatable-controls .dt-search {
+        width: 100%;
+    }
+
+    .transaction-datatable-controls .dt-search input {
+        width: 100%;
+    }
+
+    .transaction-list-heading {
+        padding: 18px 16px;
+    }
+
+    .transaction-table thead th {
+        padding: 13px 14px;
+    }
+
+    .transaction-table tbody td {
+        padding: 15px 14px;
+    }
+
+    #transactions-table_wrapper {
+        padding: 12px;
+    }
+
+    .excel-tools-summary {
+        padding: 16px;
+    }
+
+    .excel-tools-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .transaction-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}
+
