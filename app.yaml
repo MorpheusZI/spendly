@@ -1,9 +1,16 @@
+
 kind: wasmer.io/App.v0
 name: spendly
 owner: morpheuszi
 package: .
 
+env:
+  LOG_CHANNEL: stderr
+  APP_ENV: production
+  APP_DEBUG: "false"
+
 capabilities:
   database:
     engine: mysql
 
+app_id: da_KAmI3tXUdWLB
