@@ -67,6 +67,15 @@
             <i class="bi bi-person-circle"></i>
             <span>Profil</span>
         </a>
+        @if(auth()->check() && auth()->user()->isAdmin())
+
+            <a href="{{ route('admin.dashboard') }}"
+                class="sidebar-nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}">
+                <i class="bi bi-person-workspace"></i>
+                <span>Admin Dashboard</span>
+            </a>
+
+        @endif
     </nav>
 
     <div class="sidebar-footer">

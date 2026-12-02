@@ -61,6 +61,18 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        // Check whether the account exists and is active.
+        $user = User::where('email', $credentials['email'])->first();
+
+        if ($user && !$user->is_active) {
+            return back()
+                ->withErrors([
+                    'email' => 'Akun kamu telah dinonaktifkan. Silakan hubungi administrator.',
+                ])
+                ->onlyInput('email');
+        }
+
+        // Continue with normal login if the account is active.
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
