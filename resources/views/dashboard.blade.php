@@ -3,12 +3,15 @@
 @section('title', 'Dashboard')
 
 @section('content')
-<div class="container-fluid px-4 px-lg-5 py-4 py-lg-5">
+<div class="container-fluid dashboard-page px-4 px-lg-5 py-4">
 
-    <x-page-header title="Dashboard" subtitle="Pantau arus keuanganmu, biar nggak boncos." />
+    <x-page-header
+        title="Dashboard"
+        subtitle="Pantau dan kelola kondisi keuanganmu."
+    />
 
-    {{-- Month filter --}}
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    {{-- Filter bulan --}}
+    <div class="dashboard-toolbar mb-4">
         <div>
             <span class="text-muted small">Ringkasan keuangan</span>
             <h5 class="mb-0 mt-1">
@@ -16,25 +19,31 @@
             </h5>
         </div>
 
-        <form action="{{ route('dashboard') }}" method="GET" class="d-flex gap-2">
-            <input type="month" name="month" value="{{ $currentMonth->format('Y-m') }}" class="form-control"
-                aria-label="Pilih bulan">
+        <form action="{{ route('dashboard') }}" method="GET"
+            class="d-flex gap-2">
+            <input
+                type="month"
+                name="month"
+                value="{{ $currentMonth->format('Y-m') }}"
+                class="form-control"
+                aria-label="Pilih bulan"
+            >
 
-            <button class="btn btn-primary px-3" type="submit">
-                <i class="bi bi-filter me-1"></i>
-                Filter
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-calendar-check me-1"></i>
+                Terapkan
             </button>
         </form>
     </div>
 
-    {{-- Financial summary --}}
-    <div class="row g-3 g-lg-4 mb-4">
+    {{-- Ringkasan keuangan --}}
+    <div class="row g-3 mb-4">
 
-        {{-- Balance --}}
+        {{-- Saldo --}}
         <div class="col-12 col-md-6 col-xl-3">
             <div class="dashboard-card dashboard-card-balance h-100">
                 <div class="dashboard-card-top">
-                    <span class="dashboard-card-label">Saldo bulan ini</span>
+                    <span class="dashboard-card-label">Saldo</span>
                     <span class="dashboard-icon dashboard-icon-balance">
                         <i class="bi bi-wallet2"></i>
                     </span>
@@ -45,12 +54,12 @@
                 </h3>
 
                 <p class="dashboard-card-description mb-0">
-                    Selisih pemasukan dan pengeluaran
+                    Saldo bulan ini
                 </p>
             </div>
         </div>
 
-        {{-- Income --}}
+        {{-- Pemasukan --}}
         <div class="col-12 col-md-6 col-xl-3">
             <div class="dashboard-card h-100">
                 <div class="dashboard-card-top">
@@ -65,12 +74,12 @@
                 </h3>
 
                 <p class="dashboard-card-description mb-0">
-                    Total uang masuk bulan ini
+                    Total uang masuk
                 </p>
             </div>
         </div>
 
-        {{-- Expense --}}
+        {{-- Pengeluaran --}}
         <div class="col-12 col-md-6 col-xl-3">
             <div class="dashboard-card h-100">
                 <div class="dashboard-card-top">
@@ -85,12 +94,12 @@
                 </h3>
 
                 <p class="dashboard-card-description mb-0">
-                    Total uang keluar bulan ini
+                    Total uang keluar
                 </p>
             </div>
         </div>
 
-        {{-- Transactions --}}
+        {{-- Transaksi --}}
         <div class="col-12 col-md-6 col-xl-3">
             <div class="dashboard-card h-100">
                 <div class="dashboard-card-top">
@@ -105,172 +114,176 @@
                 </h3>
 
                 <p class="dashboard-card-description mb-0">
-                    Transaksi bulan ini
+                    Jumlah transaksi bulan ini
                 </p>
             </div>
         </div>
 
     </div>
 
-    {{-- Dashboard charts --}}
-    <div class="row g-3 g-lg-4 mb-4">
+    {{-- Grafik keuangan --}}
+    <div class="row g-3 mb-4">
 
-        {{-- Income vs Expense --}}
+        {{-- Pemasukan vs Pengeluaran --}}
         <div class="col-12 col-lg-5">
-            <div class="card dashboard-section-card h-100 p-4">
-                <div class="mb-3">
-                    <h5 class="mb-1">Pemasukan vs Pengeluaran</h5>
-                    <p class="text-muted small mb-0">
-                        Perbandingan keuangan bulan ini
-                    </p>
-                </div>
-
-                <div class="dashboard-chart-container dashboard-chart-bar">
-                    <canvas id="incomeExpenseChart"></canvas>
-                </div>
-            </div>
-        </div>
-
-        {{-- Expense by category --}}
-        <div class="col-12 col-lg-7">
-            <div class="card dashboard-section-card h-100 p-4">
-                <div class="mb-3">
-                    <h5 class="mb-1">Pengeluaran berdasarkan kategori</h5>
-                    <p class="text-muted small mb-0">
-                        Distribusi pengeluaran bulan ini
-                    </p>
-                </div>
-
-                @if ($expenseCategoryChart->isEmpty())
-                    <x-empty-state
-                        icon="bi-pie-chart"
-                        title="Belum ada pengeluaran"
-                        message="Pengeluaran berdasarkan kategori akan muncul di sini."
-                    />
-                @else
-                    <div class="dashboard-chart-container dashboard-chart-doughnut">
-                        <canvas id="expenseCategoryChart"></canvas>
+            <div class="card dashboard-section-card h-100">
+                <div class="card-body p-4">
+                    <div class="dashboard-section-heading">
+                        <h6>Pemasukan vs Pengeluaran</h6>
+                        <p>Perbandingan keuangan bulan ini</p>
                     </div>
-                @endif
+
+                    <div class="dashboard-chart-container dashboard-chart-bar">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
             </div>
         </div>
 
-    </div>
+        {{-- Pengeluaran berdasarkan kategori --}}
+        <div class="col-12 col-lg-7">
+            <div class="card dashboard-section-card h-100">
+                <div class="card-body p-4">
+                    <div class="dashboard-section-heading">
+                        <h6>Pengeluaran per Kategori</h6>
+                        <p>Distribusi pengeluaran bulan ini</p>
+                    </div>
 
-    {{-- Currency Exchange Widget --}}
-    <div class="card currency-card h-100">
+                    @if ($expenseCategoryChart->isEmpty())
 
-        <div class="card-body p-4">
+                        <x-empty-state
+                            icon="bi-pie-chart"
+                            title="Belum ada pengeluaran"
+                            message="Rincian pengeluaran berdasarkan kategori akan muncul di sini."
+                        />
 
-            <div class="d-flex justify-content-between align-items-start mb-4">
-                <div>
-                    <h5 class="mb-1">Kurs Mata Uang</h5>
-                    <p class="text-muted small mb-0">
-                        Referensi dari IDR
-                    </p>
-                </div>
+                    @else
 
-                <div class="currency-icon">
-                    <i class="bi bi-currency-exchange"></i>
-                </div>
-            </div>
-
-            @if (!empty($currencyRates['rates']))
-
-                <div class="currency-list">
-
-                    @php
-                        $currencySymbols = [
-                            'USD' => '$',
-                            'EUR' => '€',
-                            'JPY' => '¥',
-                            'SGD' => 'S$',
-                            'GBP' => '£',
-                        ];
-
-                        $currencyNames = [
-                            'USD' => 'US Dollar',
-                            'EUR' => 'Euro',
-                            'JPY' => 'Japanese Yen',
-                            'SGD' => 'Singapore Dollar',
-                            'GBP' => 'British Pound',
-                        ];
-                    @endphp
-
-                    @foreach ($currencyRates['rates'] as $code => $rate)
-
-                        <div class="currency-item">
-
-                            <div class="currency-info">
-                                <div class="currency-code">
-                                    {{ $code }}
-                                </div>
-
-                                <div class="currency-name">
-                                    {{ $currencyNames[$code] ?? $code }}
-                                </div>
-                            </div>
-
-                            <div class="currency-value">
-                                {{ $currencySymbols[$code] ?? '' }}
-                                {{ number_format(1000000 * $rate, 2, ',', '.') }}
-                            </div>
-
+                        <div class="dashboard-chart-container dashboard-chart-doughnut">
+                            <canvas id="expenseCategoryChart"></canvas>
                         </div>
 
-                    @endforeach
-
+                    @endif
                 </div>
-
-                @if ($currencyRates['date'])
-                    <p class="text-muted small mt-3 mb-0">
-                        <i class="bi bi-clock me-1"></i>
-                        Data per
-                        {{ \Carbon\Carbon::parse($currencyRates['date'])->format('d M Y') }}
-                    </p>
-                @endif
-
-            @else
-
-                <div class="text-center py-4">
-                    <i class="bi bi-cloud-slash fs-2 text-muted"></i>
-
-                    <p class="text-muted small mt-2 mb-0">
-                        Kurs mata uang sementara tidak tersedia.
-                    </p>
-                </div>
-
-            @endif
-
-            <div class="currency-disclaimer mt-4">
-                <i class="bi bi-info-circle me-1"></i>
-                Nilai di atas merupakan referensi untuk
-                Rp1.000.000, bukan kurs transaksi aktual.
             </div>
-
         </div>
 
     </div>
 
-    {{-- Recent transactions --}}
-    <div class="card dashboard-section-card border-0 rounded-4">
 
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-4">
-            <div>
-                <h5 class="mb-1">Transaksi terbaru</h5>
-                <p class="text-muted small mb-0">
-                    Aktivitas keuangan terakhir
-                </p>
+{{-- Saldo dalam mata uang asing --}}
+<div class="card currency-card mb-4">
+    <div class="card-body p-4">
+
+        @php
+            $currencyNames = [
+                'USD' => 'Dolar Amerika',
+                'EUR' => 'Euro',
+                'JPY' => 'Yen Jepang',
+                'SGD' => 'Dolar Singapura',
+                'GBP' => 'Poundsterling Inggris',
+            ];
+
+            $currencyFlags = [
+                'USD' => '🇺🇸',
+                'EUR' => '🇪🇺',
+                'JPY' => '🇯🇵',
+                'SGD' => '🇸🇬',
+                'GBP' => '🇬🇧',
+            ];
+        @endphp
+
+        <div class="dashboard-section-heading mb-3">
+            <h6>Saldo dalam Mata Uang Asing</h6>
+            <p>
+                Estimasi nilai saldo bulan {{ $currentMonth->translatedFormat('F Y') }}
+                dalam mata uang asing.
+            </p>
+        </div>
+
+        @if (!empty($currencyRates['rates']))
+
+            <div class="currency-balance-summary">
+                <div class="currency-balance-header">
+                    <span class="currency-balance-label">Saldo bulan ini</span>
+                    <span class="currency-balance-idr">
+                        Rp {{ number_format($balance, 0, ',', '.') }}
+                    </span>
+                </div>
+
+                <div class="currency-balance-list">
+                    @foreach ($currencyRates['rates'] as $code => $rate)
+
+                        @if ($rate > 0)
+                            <div class="currency-balance-item">
+                                <div class="currency-balance-info">
+                                    <span class="currency-balance-flag">
+                                        {{ $currencyFlags[$code] ?? '🌐' }}
+                                    </span>
+
+                                    <div>
+                                        <span class="currency-balance-code">
+                                            {{ $code }}
+                                        </span>
+                                        <span class="currency-balance-name">
+                                            {{ $currencyNames[$code] ?? $code }}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <span class="currency-balance-value">
+                                    {{ number_format(
+                                        $balance * $rate,
+                                        $code === 'JPY' ? 0 : 2,
+                                        ',',
+                                        '.'
+                                    ) }}
+                                    {{ $code }}
+                                </span>
+                            </div>
+                        @endif
+
+                    @endforeach
+                </div>
             </div>
 
-            <a href="#" class="btn btn-sm btn-outline-primary rounded-3">
-                <span>Lihat semua</span>
-                <i class="bi bi-arrow-right ms-1"></i>
+            <div class="currency-disclaimer mt-3">
+                <i class="bi bi-info-circle me-1"></i>
+                Nilai merupakan estimasi berdasarkan kurs referensi, bukan kurs transaksi aktual.
+                @if (!empty($currencyRates['date']))
+                    Data per {{ \Carbon\Carbon::parse($currencyRates['date'])->format('d M Y') }}.
+                @endif
+            </div>
+
+        @else
+
+            <p class="text-muted small mb-0">
+                <i class="bi bi-cloud-slash me-1"></i>
+                Data kurs mata uang sementara tidak tersedia.
+            </p>
+
+        @endif
+
+    </div>
+</div>
+
+    {{-- Transaksi terbaru --}}
+    <div class="card dashboard-section-card">
+
+        <div class="dashboard-table-heading">
+            <div>
+                <h6>Transaksi Terbaru</h6>
+                <p>Aktivitas keuangan terakhirmu</p>
+            </div>
+
+            <a href="#" class="btn btn-sm btn-outline-secondary">
+                Lihat Semua <i class="bi bi-arrow-right ms-1"></i>
             </a>
         </div>
 
         <div class="table-responsive">
             <table class="table dashboard-table align-middle mb-0">
+
                 <thead>
                     <tr>
                         <th class="ps-4">Transaksi</th>
@@ -281,42 +294,50 @@
                 </thead>
 
                 <tbody>
+
                     @forelse ($recentTransactions as $transaction)
-                    <tr>
-                        <td class="ps-4">
-                            <div class="transaction-name">
-                                {{ $transaction->description ?: 'Transaksi' }}
-                            </div>
-                        </td>
 
-                        <td>
-                            <span class="category-badge">
-                                {{ $transaction->category->name ?? 'Tanpa kategori' }}
-                            </span>
-                        </td>
+                        <tr>
+                            <td class="ps-4">
+                                <div class="transaction-name">
+                                    {{ $transaction->description ?: 'Transaksi' }}
+                                </div>
+                            </td>
 
-                        <td>
-                            <span class="text-muted small">
-                                {{ \Illuminate\Support\Carbon::parse($transaction->date)->translatedFormat('d M Y') }}
-                            </span>
-                        </td>
+                            <td>
+                                <span class="category-badge">
+                                    {{ $transaction->category->name ?? 'Tanpa kategori' }}
+                                </span>
+                            </td>
 
-                        <td class="text-end pe-4">
-                            <span
-                                class="fw-semibold {{ $transaction->type === 'income' ? 'text-income' : 'text-expense' }}">
-                                {{ $transaction->type === 'income' ? '+' : '-' }}
-                                Rp {{ number_format($transaction->amount, 0, ',', '.') }}
-                            </span>
-                        </td>
-                    </tr>
+                            <td>
+                                <span class="text-muted small">
+                                    {{ \Illuminate\Support\Carbon::parse($transaction->date)->translatedFormat('d M Y') }}
+                                </span>
+                            </td>
+
+                            <td class="text-end pe-4">
+                                <span class="fw-semibold {{ $transaction->type === 'income' ? 'text-income' : 'text-expense' }}">
+                                    {{ $transaction->type === 'income' ? '+' : '-' }}
+                                    Rp {{ number_format($transaction->amount, 0, ',', '.') }}
+                                </span>
+                            </td>
+                        </tr>
+
                     @empty
-                    <tr>
-                        <td colspan="4" class="p-0">
-                            <x-empty-state icon="bi-wallet2" title="Belum ada transaksi"
-                                message="Transaksi yang kamu catat akan muncul di sini." />
-                        </td>
-                    </tr>
+
+                        <tr>
+                            <td colspan="4" class="p-0">
+                                <x-empty-state
+                                    icon="bi-wallet2"
+                                    title="Belum ada transaksi"
+                                    message="Transaksi yang kamu catat akan muncul di sini."
+                                />
+                            </td>
+                        </tr>
+
                     @endforelse
+
                 </tbody>
             </table>
         </div>

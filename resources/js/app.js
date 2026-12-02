@@ -98,3 +98,89 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+// Currency converter
+document.addEventListener('DOMContentLoaded', function () {
+    const widget = document.getElementById('currency-widget');
+
+    if (!widget) return;
+
+    const ratesElement = document.getElementById('currency-rates-data');
+    const amountInput = document.getElementById('currency-amount');
+    const currencySelect = document.getElementById('currency-target');
+    const resultElement = document.getElementById('currency-result');
+    const captionElement = document.getElementById('currency-result-caption');
+
+    if (
+        !ratesElement ||
+        !amountInput ||
+        !currencySelect ||
+        !resultElement ||
+        !captionElement
+    ) {
+        return;
+    }
+
+    let rates = {};
+
+    try {
+        rates = JSON.parse(ratesElement.textContent);
+    } catch (error) {
+        console.error('Unable to read currency rates:', error);
+        resultElement.textContent = 'Data tidak tersedia';
+        return;
+    }
+
+    function formatIDR(value) {
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR',
+            maximumFractionDigits: 0,
+        }).format(value);
+    }
+
+    function formatForeignCurrency(value, currency) {
+        const fractionDigits = currency === 'JPY' ? 0 : 2;
+
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: currency,
+            minimumFractionDigits: fractionDigits,
+            maximumFractionDigits: fractionDigits,
+        }).format(value);
+    }
+
+    function updateConversion() {
+        const amount = Number(amountInput.value);
+        const currency = currencySelect.value;
+        const rate = Number(rates[currency]);
+
+        if (!Number.isFinite(amount) || amount < 0) {
+            resultElement.textContent = 'Masukkan jumlah yang valid';
+            captionElement.textContent = '';
+            return;
+        }
+
+        if (!Number.isFinite(rate) || rate <= 0) {
+            resultElement.textContent = 'Kurs tidak tersedia';
+            captionElement.textContent = '';
+            return;
+        }
+
+        // API returns foreign currency per 1 IDR.
+        const convertedAmount = amount * rate;
+
+        resultElement.textContent = formatForeignCurrency(
+            convertedAmount,
+            currency
+        );
+
+        captionElement.textContent =
+            `${formatIDR(amount)} setara dengan nilai tersebut.`;
+    }
+
+    amountInput.addEventListener('input', updateConversion);
+    currencySelect.addEventListener('change', updateConversion);
+
+    updateConversion();
+});
+

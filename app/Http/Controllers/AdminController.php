@@ -62,3 +62,4 @@ class AdminController extends Controller
         );
     }
 }
+
